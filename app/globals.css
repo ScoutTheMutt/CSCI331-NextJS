@@ -1,57 +1,179 @@
+/* ---------- Design tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --surface: #ffffff;
+  --canvas: #f6f7f9;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --radius: 8px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
+/* ---------- Base ---------- */
 * {
   box-sizing: border-box;
-  padding: 0;
+}
+
+body {
   margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  line-height: 1.2;
 }
 
 a {
-  color: inherit;
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+/* ---------- Layout ---------- */
+nav {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+nav a {
+  color: var(--muted);
+  font-weight: 600;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+nav a:hover {
+  color: var(--ink);
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* ---------- Buttons ---------- */
+/* The counters set their own background with an inline style (the color prop),
+   which overrides this default. */
+button {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: var(--radius);
+  color: #fff;
+  background: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+button:hover {
+  filter: brightness(0.92);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Counter ---------- */
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.counter p {
+  min-width: 7rem;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ---------- Store ---------- */
+input[type="search"] {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+}
+
+input[type="search"]:focus {
+  border-color: var(--accent);
+  outline: 3px solid rgba(37, 99, 235, 0.2);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--muted);
+  background: #f9fafb;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+td img {
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    padding: 1rem;
+  }
+
+  main {
+    padding: 1.25rem 1rem;
+  }
+
+  .counter {
+    flex-wrap: wrap;
   }
 }
-body { font-family: system-ui, sans-serif; margin: 0; }
-nav { display: flex; gap: 1rem; padding: 1rem 2rem; border-bottom: 1px solid #ddd; }
-main { max-width: 900px; margin: 0 auto; padding: 2rem; }
-.counter { margin-bottom: 1.5rem; }
-button { color: #fff; border: 0; border-radius: 6px; padding: 0.6rem 1.2rem; cursor: pointer; }
-input[type="search"] { width: 100%; padding: 0.6rem; margin-bottom: 1rem; }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #eee; }
